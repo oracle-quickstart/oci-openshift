@@ -209,3 +209,8 @@ variable "additional_trust_bundle" {
   type    = string
   default = ""
 }
+
+variable "enable_realm_specific_endpoints" {
+  type    = bool
+  default = false
+}

@@ -585,3 +585,9 @@ variable "additional_trust_bundle" {
   description = "PEM-encoded CA bundle for the mirror registry. When set, additionalTrustBundle and additionalTrustBundlePolicy: Always are added to install-config.yaml. Cannot use file() in a .tfvars file; pass with -var or a heredoc."
   default     = ""
 }
+
+variable "enable_realm_specific_endpoints" {
+  type        = bool
+  description = "Set the OCI SDK realm-specific endpoint template flag on the CCM and CSI drivers. Required in isolated realms such as OC6, OC7, OC11 and OC12, where service endpoint URL patterns differ from commercial OCI."
+  default     = false
+}
