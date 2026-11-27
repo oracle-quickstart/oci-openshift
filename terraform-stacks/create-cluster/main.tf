@@ -143,10 +143,13 @@ module "load_balancer" {
 
 ## Web Server for creating OCP install images and hosting rootfs and ignition files
 # Hosts the boot artifacts in Object Storage rather than on a webserver
-# instance. Keyed off the file paths so it only appears when actually used.
+# instance. With use_object_storage_boot_artifacts the bucket and PARs exist
+# from the first apply (a PAR can be created before its object), so
+# agent-config already carries the final bootArtifactsBaseURL when the ISO is
+# built. The files are uploaded once rootfs_file_path / iso_file_path are set.
 module "boot_artifacts" {
   source = "./shared_modules/boot_artifacts"
-  count  = var.rootfs_file_path != "" || var.iso_file_path != "" ? 1 : 0
+  count  = var.use_object_storage_boot_artifacts || var.rootfs_file_path != "" || var.iso_file_path != "" ? 1 : 0
 
   depends_on = [module.tags.wait_for_tag_consistency]
 
@@ -159,7 +162,7 @@ module "boot_artifacts" {
 }
 
 module "webserver" {
-  count  = var.is_disconnected_installation ? 1 : 0
+  count  = var.is_disconnected_installation && !var.use_object_storage_boot_artifacts ? 1 : 0
   source = "./shared_modules/webserver"
 
   is_disconnected_installation = var.is_disconnected_installation
@@ -312,7 +315,7 @@ module "manifests" {
   public_ssh_key          = var.public_ssh_key
   cluster_name            = var.cluster_name
   webserver_private_ip    = var.webserver_private_ip
-  boot_artifacts_base_url = var.boot_artifacts_base_url != "" ? var.boot_artifacts_base_url : (var.rootfs_file_path != "" ? module.boot_artifacts[0].boot_artifacts_base_url : "")
+  boot_artifacts_base_url = var.boot_artifacts_base_url != "" ? var.boot_artifacts_base_url : (length(module.boot_artifacts) > 0 ? module.boot_artifacts[0].boot_artifacts_base_url : "")
 
   // Dependency on ocir
   use_oracle_cloud_agent = var.use_oracle_cloud_agent
