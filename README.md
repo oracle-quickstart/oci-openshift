@@ -21,7 +21,7 @@ In the `create-cluster` stack, set **OCI CCM and CSI Driver Version** in OCI Res
 
 ## Provider versions
 
-The Terraform stacks require Oracle Cloud Infrastructure provider versions `>= 6.12.0, < 10.0.0`. Each root stack commits a dependency lock file, currently pinning `oracle/oci` 9.16.0; version 9.15.0 is the most recently tested version. To update a stack's providers and checksums, run `terraform init -upgrade`, then:
+The Terraform stacks require Oracle Cloud Infrastructure provider versions `>= 6.12.0, < 10.0.0`. Each root stack commits a dependency lock file, currently pinning `oracle/oci` 9.15.0, the most recently tested version. To update a stack's providers and checksums, run `terraform init -upgrade`, then:
 
 ```shell
 terraform providers lock \
