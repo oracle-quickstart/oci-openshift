@@ -103,6 +103,10 @@ variableGroups:
       - load_balancer_shape_details_maximum_bandwidth_in_mbps
       - load_balancer_shape_details_minimum_bandwidth_in_mbps
 
+  - title: "OCI Realm Configuration"
+    variables:
+      - enable_realm_specific_endpoints
+
   - title: "Advanced Configurations"
     variables:
       - oci_driver_version
@@ -120,6 +124,12 @@ variables:
   #
   # Cluster Configuration Variables
   #
+  enable_realm_specific_endpoints:
+    type: boolean
+    title: Use realm-specific OCI service endpoints
+    description: Let the OCI SDK select the service endpoint template for the cluster region.
+    default: false
+
   tenancy_ocid:
     title: Tenancy Ocid
     type: string
