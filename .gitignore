@@ -22,5 +22,4 @@ checksums/
 ### Terraform ###
 # Local .terraform directories
 **/.terraform/*
-**/.terrafor*
-.terraform.lock.hcl
+**/.terrafor*/
