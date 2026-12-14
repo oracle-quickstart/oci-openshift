@@ -109,9 +109,12 @@ variableGroups:
       - use_existing_tags
       - tag_namespace_name
       - tag_namespace_compartment_ocid
+
+  - title: "Oracle Cloud Agent Configuration"
+    variables:
       - use_oracle_cloud_agent
-      - oracle_cloud_agent_repo_name
       - oca_marketplace_listing_id
+      - oracle_cloud_agent_repo_name
       - region
 
 ###########
