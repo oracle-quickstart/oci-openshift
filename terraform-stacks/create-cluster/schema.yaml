@@ -849,5 +849,6 @@ variables:
   additional_trust_bundle:
     type: text
     multiline: true
-    title: Additional CA certificates (PEM)
+    title: Additional trusted CA certificates (PEM)
+    description: CA certificates for the mirror registry or private OCI service endpoints.
     default: ""
