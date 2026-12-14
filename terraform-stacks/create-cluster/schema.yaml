@@ -38,6 +38,11 @@ variableGroups:
       - https_proxy
       - no_proxy
 
+  - title: "Registry mirroring"
+    variables:
+      - private_registry
+      - mirror_source_policy
+
   - title: "Control Plane Node Configuration"
     variables:
       - control_plane_shape
@@ -112,6 +117,7 @@ variableGroups:
       - use_oracle_cloud_agent
       - oracle_cloud_agent_repo_name
       - region
+      - additional_trust_bundle
 
 ###########
 # VARIABLES
@@ -181,6 +187,21 @@ variables:
       eq:
         - installation_method
         - Agent-based
+
+  private_registry:
+    type: string
+    title: Mirror registry host and optional port
+    description: For example, mirror.example.com:8443
+    default: ""
+
+  mirror_source_policy:
+    type: enum
+    title: Mirror source fallback
+    enum: ["", AllowContactingSource, NeverContactSource]
+    default: ""
+    visible:
+      not:
+        - eq: [private_registry, ""]
 
   is_disconnected_installation:
     type: boolean
@@ -814,3 +835,9 @@ variables:
     description: Specify an alternative region only if the container image is exported to a location different from the region where the stack is deployed.
     required: true
     visible: use_oracle_cloud_agent
+
+  additional_trust_bundle:
+    type: text
+    multiline: true
+    title: Additional CA certificates (PEM)
+    default: ""
