@@ -144,6 +144,12 @@ variable "oca_marketplace_listing_id" {
   default     = "ocid1.mktpublisting.oc1.phx.amaaaaaabg7vt6ia6vyockkduxg2jvwmxzef7nliwilshjavyjrybs66g57q"
 }
 
+variable "oca_image_registry_host" {
+  description = "OCIR hostname to pull the Oracle Cloud Agent image from. Leave empty to derive it from the region and realm (ocir.<region>.oci.<realm-domain> when instance metadata is available, otherwise <region-key>.ocir.io). Set it when Terraform runs without instance metadata outside the commercial realm, for example ocir.us-gov-ashburn-1.oci.oraclegovcloud.com."
+  type        = string
+  default     = ""
+}
+
 variable "region" {
   type = string
 }

@@ -270,6 +270,9 @@ module "ocir" {
   oca_repo_name              = var.oracle_cloud_agent_repo_name
   oca_marketplace_listing_id = var.oca_marketplace_listing_id
   region                     = local.current_region_key
+  region_identifier          = var.region
+  realm_domain               = try(jsondecode(module.meta.region_metadata).realmDomainComponent, "")
+  registry_host              = var.oca_image_registry_host
 }
 
 module "manifests" {

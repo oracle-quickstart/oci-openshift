@@ -41,5 +41,14 @@ locals {
 
   namespace = data.oci_objectstorage_namespace.namespace_details.namespace
 
-  image_pull_command = length(local.filtered_images) > 0 ? "${lower(var.region)}.ocir.io/${local.namespace}/${local.filtered_images[0].display_name}" : ""
+  # <region-key>.ocir.io only exists in the commercial realm. Other realms use
+  # ocir.<region-identifier>.oci.<realm-domain> (for example
+  # ocir.us-gov-ashburn-1.oci.oraclegovcloud.com), which also works in oc1.
+  # The realm domain comes from instance metadata; without it, fall back to the
+  # commercial hostname unless registry_host is set.
+  registry_host = var.registry_host != "" ? var.registry_host : (
+    var.realm_domain != "" ? "ocir.${var.region_identifier}.oci.${var.realm_domain}" : "${lower(var.region)}.ocir.io"
+  )
+
+  image_pull_command = length(local.filtered_images) > 0 ? "${local.registry_host}/${local.namespace}/${local.filtered_images[0].display_name}" : ""
 }
