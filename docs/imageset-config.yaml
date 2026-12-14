@@ -29,6 +29,7 @@
 #
 # Anything that command prints and this file does not list is a gap.
 
+---
 kind: ImageSetConfiguration
 apiVersion: mirror.openshift.io/v2alpha1
 mirror:
@@ -45,12 +46,14 @@ mirror:
     # ---------------------------------------------------------------------
     # OCI Cloud Controller Manager (also used by the CSI driver containers)
     #
-    # Mirror the image matching the oci_driver_version you set in terraform.
-    # The default is v1.36.0, listed below. The stack accepts only v1.34.0,
-    # v1.35.0 and v1.36.0; pick the one matching your cluster's Kubernetes
-    # minor version and replace the entry if it is not the default:
+    # Mirror the image matching the oci_driver_version you set in terraform,
+    # and pick the version that matches the cluster's Kubernetes minor version
+    # (see the compatibility matrix). This example installs OpenShift 4.22
+    # (Kubernetes 1.35), so it mirrors v1.35.0; set oci_driver_version =
+    # "v1.35.0" in terraform to match, because the stack default is v1.36.0.
+    # The stack accepts only v1.34.0, v1.35.0 and v1.36.0:
     #
-    #   v1.35.0  ghcr.io/oracle/cloud-provider-oci:v1.35.0
+    #   v1.36.0  ghcr.io/oracle/cloud-provider-oci:v1.36.0
     #   v1.34.0  ghcr.io/oracle/cloud-provider-oci:v1.34.0
     #
     # custom_manifests/oci-ccm-csi-drivers/ also carries older versions that
@@ -62,7 +65,7 @@ mirror:
     #   v1.32.0      ghcr.io/oracle/cloud-provider-oci:v1.32.0
     #   v1.32.0-UHP  ghcr.io/dfoster-oracle/cloud-provider-oci-amd64:v1.32.0-UHP-LA
     #   v1.30.0      ghcr.io/oracle/cloud-provider-oci:v1.30.0
-    - name: ghcr.io/oracle/cloud-provider-oci:v1.36.0
+    - name: ghcr.io/oracle/cloud-provider-oci:v1.35.0
 
     # ---------------------------------------------------------------------
     # OCI CSI driver sidecars
@@ -75,8 +78,8 @@ mirror:
 
     # ---------------------------------------------------------------------
     # OpenShift CLI, used as an init container in the CCM DaemonSet and by
-    # the autoscaling operator.
-    - name: quay.io/openshift/origin-cli:4.20
+    # the autoscaling operator's Jobs. Match the OpenShift minor version.
+    - name: quay.io/openshift/origin-cli:4.22
 
     # ---------------------------------------------------------------------
     # Autoscaler. Only needed with use_autoscaling_operator = true.
@@ -98,5 +101,6 @@ mirror:
     # Oracle Cloud Agent. Optional, and the pull URL is tenancy-specific, so
     # it cannot be given concretely here. Uncomment and fill in to match the
     # oca_image_pull_link you pass to terraform. Not available in every
-    # realm.
-    # - name: <region>.ocir.io/<namespace>/<repo>:<version>
+    # realm. The host is <region-key>.ocir.io in the commercial realm and
+    # ocir.<region-identifier>.oci.<realm-domain> in others.
+    # - name: <ocir-host>/<namespace>/<repo>:<version>
