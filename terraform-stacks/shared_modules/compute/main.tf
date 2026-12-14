@@ -55,6 +55,18 @@ resource "oci_core_instance" "control_plane_node" {
   instance_options {
     are_legacy_imds_endpoints_disabled = true
   }
+
+  lifecycle {
+    ignore_changes = [
+      # Some realms create boot volumes at 10 VPUs/GB regardless of the value
+      # requested here, and OCI does not report the requested value back.
+      # Without this, every plan replaces all instances.
+      source_details[0].boot_volume_vpus_per_gb,
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
 
 # compute nodes
@@ -105,4 +117,15 @@ resource "oci_core_instance" "compute_node" {
     are_legacy_imds_endpoints_disabled = true
   }
 
+  lifecycle {
+    ignore_changes = [
+      # Some realms create boot volumes at 10 VPUs/GB regardless of the value
+      # requested here, and OCI does not report the requested value back.
+      # Without this, every plan replaces all instances.
+      source_details[0].boot_volume_vpus_per_gb,
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
