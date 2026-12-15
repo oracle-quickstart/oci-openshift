@@ -33,6 +33,9 @@ variableGroups:
       - webserver_image_source_id
       - webserver_ocpus
       - webserver_memory_in_gbs
+      - use_object_storage_boot_artifacts
+      - boot_artifacts_base_url
+      - boot_artifacts_par_expiry_hours
       - set_proxy
       - http_proxy
       - https_proxy
@@ -221,26 +224,65 @@ variables:
     visible:
       is_disconnected_installation
 
+  use_object_storage_boot_artifacts:
+    type: boolean
+    title: Serve boot artifacts from Object Storage
+    default: false
+    visible:
+      and: [{eq: [installation_method, Agent-based]}, is_disconnected_installation]
+
+  boot_artifacts_base_url:
+    type: string
+    title: Rootfs base URL (optional override)
+    description: Base URL used to fetch agent.x86_64-rootfs.img. Use OpenShift Image Source URI for the full ISO URL.
+    visible:
+      and: [{eq: [installation_method, Agent-based]}, is_disconnected_installation, use_object_storage_boot_artifacts]
+
+  boot_artifacts_par_expiry_hours:
+    type: integer
+    title: Initial boot artifact PAR lifetime (hours)
+    default: 168
+    minimum: 1
+    visible:
+      and: [{eq: [installation_method, Agent-based]}, is_disconnected_installation, use_object_storage_boot_artifacts]
+
+  rootfs_file_path:
+    type: string
+    visible: false
+
+  iso_file_path:
+    type: string
+    visible: false
+
   object_storage_namespace:
     type: string
     title: Object Storage Namespace
     required: true
     visible:
-      is_disconnected_installation
+      and:
+        - eq: [installation_method, Agent-based]
+        - is_disconnected_installation
+        - not: [use_object_storage_boot_artifacts]
 
   object_storage_bucket:
     type: string
     title: Object Storage Bucket
     required: true
     visible:
-      is_disconnected_installation
+      and:
+        - eq: [installation_method, Agent-based]
+        - is_disconnected_installation
+        - not: [use_object_storage_boot_artifacts]
 
   webserver_private_ip:
     type: string
     title: Webserver Private IP
     required: true
     visible:
-      is_disconnected_installation
+      and:
+        - eq: [installation_method, Agent-based]
+        - is_disconnected_installation
+        - not: [use_object_storage_boot_artifacts]
 
   webserver_shape:
     type: string
@@ -248,14 +290,20 @@ variables:
     default: "VM.Standard.E5.Flex"
     required: true
     visible:
-      is_disconnected_installation
+      and:
+        - eq: [installation_method, Agent-based]
+        - is_disconnected_installation
+        - not: [use_object_storage_boot_artifacts]
 
   webserver_image_source_id:
     title: Webserver Image
     type: oci:core:image:id
     required: true
     visible:
-      is_disconnected_installation
+      and:
+        - eq: [installation_method, Agent-based]
+        - is_disconnected_installation
+        - not: [use_object_storage_boot_artifacts]
     dependsOn:
       compartmentId: ${compartment_ocid}
       operatingSystem: "Oracle Linux"
@@ -269,7 +317,10 @@ variables:
     maximum: 144
     required: true
     visible:
-      is_disconnected_installation
+      and:
+        - eq: [installation_method, Agent-based]
+        - is_disconnected_installation
+        - not: [use_object_storage_boot_artifacts]
 
   webserver_memory_in_gbs:
     type: integer
@@ -279,7 +330,10 @@ variables:
     maximum: 1760
     required: true
     visible:
-      is_disconnected_installation
+      and:
+        - eq: [installation_method, Agent-based]
+        - is_disconnected_installation
+        - not: [use_object_storage_boot_artifacts]
 
   set_proxy:
     type: boolean
