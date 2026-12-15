@@ -302,12 +302,13 @@ module "manifests" {
   oca_image_pull_link    = module.ocir.image_pull_command
 
   // newly added
-  region                                   = var.region
-  tenancy_ocid                             = var.tenancy_ocid
-  op_network_security_group_cluster_lb_nsg = module.network.op_network_security_group_cluster_lb_nsg
-  op_subnet_private_ocp                    = module.network.op_subnet_private_ocp
-  op_lb_openshift_api_lb                   = module.load_balancer.op_lb_openshift_api_lb
-  op_lb_openshift_api_lb_ip_addr           = module.load_balancer.op_lb_openshift_api_lb_ip_addr
+  region                                        = var.region
+  tenancy_ocid                                  = var.tenancy_ocid
+  op_network_security_group_cluster_compute_nsg = module.network.op_network_security_group_cluster_compute_nsg
+  op_network_security_group_cluster_lb_nsg      = module.network.op_network_security_group_cluster_lb_nsg
+  op_subnet_private_ocp                         = module.network.op_subnet_private_ocp
+  op_lb_openshift_api_lb                        = module.load_balancer.op_lb_openshift_api_lb
+  op_lb_openshift_api_lb_ip_addr                = module.load_balancer.op_lb_openshift_api_lb_ip_addr
 
   // autoscaler
   use_autoscaling_operator          = var.use_autoscaling_operator

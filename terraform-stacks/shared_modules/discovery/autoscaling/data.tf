@@ -33,6 +33,17 @@ data "oci_core_network_security_groups" "existing_lb_nsgs" {
   }
 }
 
+data "oci_core_network_security_groups" "existing_compute_nsgs" {
+  compartment_id = local.net_compartment
+  vcn_id         = var.existing_vcn_id
+
+  filter {
+    name   = "display_name"
+    values = [".*compute.*"]
+    regex  = true
+  }
+}
+
 # Load balancer for the API, discovered by cluster naming convention
 data "oci_load_balancer_load_balancers" "openshift_api_lb" {
   compartment_id = local.net_compartment

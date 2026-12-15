@@ -4,6 +4,7 @@ variable "tenancy_ocid" { type = string }
 variable "op_vcn_id" { type = string }
 variable "op_subnet_private_ocp" { type = string }
 variable "op_network_security_group_cluster_lb_nsg" { type = string }
+variable "op_network_security_group_cluster_compute_nsg" { type = string }
 variable "op_lb_openshift_api_lb" { type = string }
 variable "op_lb_openshift_api_lb_ip_addr" { type = string }
 variable "cluster_name" { type = string }

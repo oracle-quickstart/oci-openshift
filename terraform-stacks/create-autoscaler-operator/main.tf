@@ -54,15 +54,16 @@ module "image" {
 module "autoscaling_manifest" {
   source = "./shared_modules/manifest/autoscaling"
 
-  compartment_ocid                         = var.compartment_ocid
-  region                                   = var.region
-  tenancy_ocid                             = var.tenancy_ocid
-  op_vcn_id                                = module.discovery.vcn_id
-  op_subnet_private_ocp                    = module.discovery.subnet_private_ocp_id
-  op_network_security_group_cluster_lb_nsg = module.discovery.lb_nsg_id
-  op_lb_openshift_api_lb                   = module.discovery.api_lb_id
-  op_lb_openshift_api_lb_ip_addr           = module.discovery.api_lb_ip_addr
-  cluster_name                             = var.cluster_name
+  compartment_ocid                              = var.compartment_ocid
+  region                                        = var.region
+  tenancy_ocid                                  = var.tenancy_ocid
+  op_vcn_id                                     = module.discovery.vcn_id
+  op_subnet_private_ocp                         = module.discovery.subnet_private_ocp_id
+  op_network_security_group_cluster_lb_nsg      = module.discovery.lb_nsg_id
+  op_network_security_group_cluster_compute_nsg = module.discovery.compute_nsg_id
+  op_lb_openshift_api_lb                        = module.discovery.api_lb_id
+  op_lb_openshift_api_lb_ip_addr                = module.discovery.api_lb_ip_addr
+  cluster_name                                  = var.cluster_name
 
   autoscaler_node_shape             = var.autoscaler_node_shape
   autoscaler_node_minimum_count     = var.autoscaler_node_minimum_count

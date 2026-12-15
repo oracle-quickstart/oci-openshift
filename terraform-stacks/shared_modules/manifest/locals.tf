@@ -49,7 +49,7 @@ data:
   COMPARTMENT_ID: "${var.compartment_ocid}"
   CONTROL_PLANE_ENDPOINT: "${var.op_lb_openshift_api_lb_ip_addr}"
   IMAGE_ID: "${var.autoscaler_node_image_id != null ? var.autoscaler_node_image_id : ""}"
-  NETWORK_SECURITY_GROUP_ID: "${var.op_network_security_group_cluster_lb_nsg}"
+  NETWORK_SECURITY_GROUP_ID: "${var.op_network_security_group_cluster_compute_nsg}"
   CLUSTER_NETWORK_CIDR_BLOCK: "${var.cluster_network_cidr_block}"
   SERVICE_NETWORK_CIDR_BLOCK: "${var.service_network_cidr_block}"
   OCI_REGION: "${var.region}"
