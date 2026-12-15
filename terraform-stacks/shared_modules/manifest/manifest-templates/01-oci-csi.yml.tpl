@@ -117,10 +117,16 @@ spec:
           command:
             - /usr/local/bin/oci-csi-controller-driver
           image: ${oci_image_source}
-          %{~ if region_metadata != "" ~}
+          %{~ if region_metadata != "" || enable_realm_specific_endpoints ~}
           env:
+            %{~ if region_metadata != "" ~}
             - name: OCI_REGION_METADATA
               value: '${region_metadata}'
+            %{~ endif ~}
+            %{~ if enable_realm_specific_endpoints ~}
+            - name: OCI_REALM_SPECIFIC_SERVICE_ENDPOINT_TEMPLATE_ENABLED
+              value: "true"
+            %{~ endif ~}
           %{~ endif ~}
           imagePullPolicy: IfNotPresent
           volumeMounts:
@@ -292,6 +298,10 @@ spec:
             %{~ if region_metadata != "" ~}
             - name: OCI_REGION_METADATA
               value: '${region_metadata}'
+            %{~ endif ~}
+            %{~ if enable_realm_specific_endpoints ~}
+            - name: OCI_REALM_SPECIFIC_SERVICE_ENDPOINT_TEMPLATE_ENABLED
+              value: "true"
             %{~ endif ~}
           image: ${oci_image_source}
           securityContext:
