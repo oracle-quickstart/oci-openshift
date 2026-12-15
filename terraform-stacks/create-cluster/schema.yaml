@@ -21,6 +21,7 @@ variableGroups:
   - title: "Agent Based Installation Advanced Configurations"
     variables:
       - rendezvous_ip
+      - additional_ntp_sources
       - is_disconnected_installation
       - set_openshift_installer_version
       - openshift_installer_version
@@ -181,6 +182,16 @@ variables:
       eq:
         - installation_method
         - Agent-based
+
+  additional_ntp_sources:
+    type: array
+    items:
+      type: string
+    title: Additional NTP sources
+    description: Enter one hostname or IP address per item. Clear the list to leave node time configuration unchanged.
+    default: ["169.254.169.254"]
+    visible:
+      eq: [installation_method, Agent-based]
 
   is_disconnected_installation:
     type: boolean
