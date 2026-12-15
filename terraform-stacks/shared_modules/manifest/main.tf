@@ -23,6 +23,10 @@ output "dynamic_custom_manifest" {
     ${file("${path.module}/manifests/03-machineconfig-consistent-device-path.yml")}
     ${file("${path.module}/manifests/04-cluster-network.yml")}
     ${file("${path.module}/manifests/05-oci-eval-user-data.yml")}
+    %{if var.private_registry != ""}
+    ${trimspace(local.image_tag_mirror_set)}
+    ---
+    %{endif}
     %{if var.use_autoscaling_operator}
     ${file("${path.module}/manifests/08-autoscaling-operator.yml")}
     ${local.autoscaling_operator_runtime_manifest_configmap}
@@ -43,6 +47,11 @@ output "autoscaling_manifest" {
     condition     = !var.use_autoscaling_operator || length(var.cluster_name) + 6 + (var.autoscaler_pool_identifier == "" ? 0 : 1 + length(var.autoscaler_pool_identifier)) <= 51
     error_message = "The generated autoscaler node pool name must be no longer than 51 characters. Shorten cluster_name or autoscaler_pool_identifier."
   }
+}
+
+output "manifest_image_tag_mirror_set" {
+  description = "ImageTagMirrorSet redirecting tag-based image pulls to the private registry. Also included in dynamic_custom_manifest. Null when private_registry is unset."
+  value       = var.private_registry == "" ? null : trimspace(local.image_tag_mirror_set)
 }
 
 output "agent_config" {

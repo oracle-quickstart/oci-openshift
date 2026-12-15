@@ -563,3 +563,25 @@ variable "autoscaler_node_image_source_uri" {
   description = "<strong><em>(Required)</em></strong> - The OCI Object Storage URL for the Autoscaler node image. Before provisioning resources through this Resource Manager stack, users should upload the OpenShift image to OCI Object Storage, create a Pre-Authenticated Request (PAR) URL, and paste the URL to this block."
   default     = ""
 }
+
+variable "private_registry" {
+  type        = string
+  description = "Hostname and optional port of the mirror registry for a disconnected install, e.g. registry.example.com:8443. When set, imageDigestSources entries are added to install-config.yaml and an ImageTagMirrorSet is emitted for the images these manifests reference by tag."
+  default     = ""
+}
+
+variable "mirror_source_policy" {
+  type        = string
+  description = "Fallback policy for every mirrored source when private_registry is set: sourcePolicy on install-config imageDigestSources and mirrorSourcePolicy on the generated ImageTagMirrorSet. NeverContactSource makes nodes pull mirrored images only from the mirror, never from the public source (rendered as blocked = true in registries.conf). Empty leaves the OpenShift default, AllowContactingSource."
+  default     = ""
+  validation {
+    condition     = contains(["", "NeverContactSource", "AllowContactingSource"], var.mirror_source_policy)
+    error_message = "mirror_source_policy must be \"\", \"NeverContactSource\" or \"AllowContactingSource\"."
+  }
+}
+
+variable "additional_trust_bundle" {
+  type        = string
+  description = "PEM-encoded CA bundle for the mirror registry. When set, additionalTrustBundle and additionalTrustBundlePolicy: Always are added to install-config.yaml. Cannot use file() in a .tfvars file; pass with -var or a heredoc."
+  default     = ""
+}
