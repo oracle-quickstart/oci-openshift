@@ -109,9 +109,14 @@ variableGroups:
       - use_existing_tags
       - tag_namespace_name
       - tag_namespace_compartment_ocid
+
+  - title: "Oracle Cloud Agent Configuration"
+    variables:
       - use_oracle_cloud_agent
+      - oca_marketplace_listing_id
       - oracle_cloud_agent_repo_name
       - region
+      - oca_image_registry_host
 
 ###########
 # VARIABLES
@@ -806,6 +811,21 @@ variables:
     description: <strong>Specify the name of the repository</strong> that contains the Oracle Cloud Agent container image in your Oracle Cloud Infrastructure Registry (OCIR).
     required: true
     default: "openshift-oca"
+    visible: use_oracle_cloud_agent
+
+  oca_marketplace_listing_id:
+    type: string
+    title: Cloud Agent Marketplace Listing OCID
+    description: Marketplace listing used to find the Oracle Cloud Agent image version. The default is the commercial (oc1) listing. Listing OCIDs are realm-specific, so other realms need the listing from their own Marketplace.
+    required: true
+    default: "ocid1.mktpublisting.oc1.phx.amaaaaaabg7vt6ia6vyockkduxg2jvwmxzef7nliwilshjavyjrybs66g57q"
+    visible: use_oracle_cloud_agent
+
+  oca_image_registry_host:
+    type: string
+    title: OCIR hostname for the Cloud Agent image (optional)
+    description: Leave empty to derive it from the region and realm. Outside the commercial realm, set it if the stack runs without instance metadata, for example ocir.us-gov-ashburn-1.oci.oraclegovcloud.com.
+    default: ""
     visible: use_oracle_cloud_agent
 
   region:

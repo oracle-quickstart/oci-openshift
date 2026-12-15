@@ -138,6 +138,18 @@ variable "oracle_cloud_agent_repo_name" {
   default     = "openshift-oca"
 }
 
+variable "oca_marketplace_listing_id" {
+  description = "OCI Marketplace listing OCID for the Oracle Cloud Agent, used to find the image version. The default is the commercial (oc1) listing. Listing OCIDs are realm-specific, so other realms need the listing from their own Marketplace."
+  type        = string
+  default     = "ocid1.mktpublisting.oc1.phx.amaaaaaabg7vt6ia6vyockkduxg2jvwmxzef7nliwilshjavyjrybs66g57q"
+}
+
+variable "oca_image_registry_host" {
+  description = "OCIR hostname to pull the Oracle Cloud Agent image from. Leave empty to derive it from the region and realm (ocir.<region>.oci.<realm-domain> when instance metadata is available, otherwise <region-key>.ocir.io). Set it when Terraform runs without instance metadata outside the commercial realm, for example ocir.us-gov-ashburn-1.oci.oraclegovcloud.com."
+  type        = string
+  default     = ""
+}
+
 variable "region" {
   type = string
 }
