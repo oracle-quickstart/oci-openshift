@@ -106,6 +106,10 @@ variable "tenancy_ocid" {
   type = string
 }
 
+variable "op_network_security_group_cluster_compute_nsg" {
+  type = string
+}
+
 variable "op_network_security_group_cluster_lb_nsg" {
   type = string
 }
