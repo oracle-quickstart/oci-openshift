@@ -15,6 +15,14 @@ resource "oci_dns_zone" "openshift-public" {
   zone_type      = "PRIMARY"
   defined_tags   = var.defined_tags
   depends_on     = [var.op_lb_openshift_api_lb_ip_addr, var.op_lb_openshift_apps_lb_ip_addr, var.op_lb_openshift_api_int_lb_ip_addr]
+
+  lifecycle {
+    ignore_changes = [
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
 
 # TODO - will need to be disabled (with some other variable(s)) in C3/PCA because private zones are not supported
@@ -27,6 +35,14 @@ resource "oci_dns_zone" "openshift-private" {
   zone_type      = "PRIMARY"
   defined_tags   = var.defined_tags
   depends_on     = [var.op_lb_openshift_api_lb_ip_addr, var.op_lb_openshift_apps_lb_ip_addr, var.op_lb_openshift_api_int_lb_ip_addr]
+
+  lifecycle {
+    ignore_changes = [
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
 
 resource "oci_dns_rrset" "openshift_api" {

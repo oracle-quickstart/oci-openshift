@@ -20,6 +20,14 @@ resource "oci_load_balancer_load_balancer" "openshift_api_int_lb" {
     minimum_bandwidth_in_mbps = var.load_balancer_shape_details_minimum_bandwidth_in_mbps
   }
   defined_tags = var.defined_tags
+
+  lifecycle {
+    ignore_changes = [
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
 
 resource "oci_load_balancer_load_balancer" "openshift_api_lb" {
@@ -34,6 +42,14 @@ resource "oci_load_balancer_load_balancer" "openshift_api_lb" {
     minimum_bandwidth_in_mbps = var.load_balancer_shape_details_minimum_bandwidth_in_mbps
   }
   defined_tags = var.defined_tags
+
+  lifecycle {
+    ignore_changes = [
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
 
 resource "oci_load_balancer_load_balancer" "openshift_apps_lb" {
@@ -48,4 +64,12 @@ resource "oci_load_balancer_load_balancer" "openshift_apps_lb" {
     minimum_bandwidth_in_mbps = var.load_balancer_shape_details_minimum_bandwidth_in_mbps
   }
   defined_tags = var.defined_tags
+
+  lifecycle {
+    ignore_changes = [
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }

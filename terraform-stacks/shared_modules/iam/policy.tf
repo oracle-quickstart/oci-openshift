@@ -11,6 +11,14 @@ resource "oci_identity_policy" "policy_openshift_control_plane_nodes" {
     "Allow dynamic-group ${oci_identity_dynamic_group.openshift_control_plane_nodes.name} to manage objects in compartment id ${var.compartment_ocid}",
   ]
   defined_tags = var.defined_tags
+
+  lifecycle {
+    ignore_changes = [
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
 
 resource "oci_identity_policy" "policy_openshift_control_plane_nodes_tags" {
@@ -21,6 +29,14 @@ resource "oci_identity_policy" "policy_openshift_control_plane_nodes_tags" {
     "Allow dynamic-group ${oci_identity_dynamic_group.openshift_control_plane_nodes.name} to use tag-namespaces in tenancy",
   ]
   defined_tags = var.defined_tags
+
+  lifecycle {
+    ignore_changes = [
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
 
 resource "oci_identity_policy" "policy_openshift_control_plane_nodes_vcn_networking" {
@@ -36,6 +52,14 @@ resource "oci_identity_policy" "policy_openshift_control_plane_nodes_vcn_network
   ]
 
   defined_tags = var.defined_tags
+
+  lifecycle {
+    ignore_changes = [
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
 
 resource "oci_identity_policy" "policy_openshift_control_plane_nodes_subnet_networking" {
@@ -50,4 +74,12 @@ resource "oci_identity_policy" "policy_openshift_control_plane_nodes_subnet_netw
   ]
 
   defined_tags = var.defined_tags
+
+  lifecycle {
+    ignore_changes = [
+      # Tenancy tag defaults (for example Oracle-Tags.CreatedBy/CreatedOn) are
+      # added by OCI at creation. Without this, every apply removes them again.
+      defined_tags,
+    ]
+  }
 }
