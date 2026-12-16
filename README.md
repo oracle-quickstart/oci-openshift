@@ -19,6 +19,18 @@ OpenShift 4.x releases use different Kubernetes versions; the Kubernetes 1.35 ma
 
 In the `create-cluster` stack, set **OCI CCM and CSI Driver Version** in OCI Resource Manager, or set `oci_driver_version` in Terraform. The available selections are `v1.36.0` (default), `v1.35.0`, and `v1.34.0`. Select the matching version explicitly for Kubernetes 1.35 or 1.34 clusters; the stack does not detect the OpenShift version from the installation image. This setting controls both CCM and CSI in the `dynamic_custom_manifest` output.
 
+## Provider versions
+
+The Terraform stacks require Oracle Cloud Infrastructure provider versions `>= 6.12.0, < 10.0.0`. Each root stack commits a dependency lock file, currently pinning `oracle/oci` 9.15.0, the most recently tested version. To update a stack's providers and checksums, run `terraform init -upgrade`, then:
+
+```shell
+terraform providers lock \
+  -platform=linux_amd64 \
+  -platform=linux_arm64 \
+  -platform=darwin_amd64 \
+  -platform=darwin_arm64
+```
+
 ## Overview
 
 Installing OpenShift clusters on OCI involves two main stages:
